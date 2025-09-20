@@ -1,0 +1,142 @@
+# Event Booking API
+
+A Node.js + Express + MongoDB based REST API for managing events, bookings, and authentication with JWT and role-based authorization.
+
+## Features
+
+- Authentication & Authorization
+  - Register & Login users
+  - JWT Access & Refresh Tokens
+  - Role-based authorization (admin / user)
+
+- Event Management
+  - Create new events (admin)
+  - List upcoming events with pagination
+
+- Booking System
+  - Book seats for events
+  - Cancel bookings with seat restoration
+  - Transaction-safe booking using MongoDB sessions
+
+- Security
+  - Password hashing with bcrypt
+  - HTTP-only secure cookies for refresh tokens
+  - Centralized error handling
+
+- API Documentation
+  - Swagger UI available at `/docs`
+
+## Tech Stack
+
+- Backend: Node.js, Express.js
+- Database: MongoDB (Mongoose ODM)
+- Auth: JWT (Access & Refresh Tokens), bcrypt
+- Docs: Swagger UI
+- Others: dotenv, cookie-parser
+
+## Getting Started
+
+Follow these steps so that the project can run on any system easily:
+
+### 1. Clone the repository
+
+git clone https://github.com/MannPanchani2606/event_booking_system.git
+
+### 2. Install dependencies
+
+npm install
+
+### 3. Setup MongoDB
+
+Make sure you have MongoDB installed and running locally on port `27017`.
+Alternatively, update the `MONGO_URI` in `.env` to point to your own MongoDB instance or Atlas cluster.
+
+### 4. Setup environment variables
+
+Create a `.env` file in the root directory:
+
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/event-booking
+
+# JWT secrets
+
+JWT_ACCESS_SECRET=your_access_secret
+JWT_REFRESH_SECRET=your_refresh_secret
+
+# Token expiry
+
+ACCESS_TOKEN_EXPIRY=15m
+REFRESH_TOKEN_EXPIRY=7d
+
+# Bcrypt salt rounds
+
+BCRYPT_SALT_ROUNDS=12
+
+# Cookies
+
+COOKIE_DOMAIN=localhost
+COOKIE_SECURE=false
+
+### 5. Run the server
+
+npm start
+
+Server will run on: [http://localhost:5000]
+
+### 6. Test the API
+
+- Visit `http://localhost:5000/docs` to view API documentation
+- Use tools like Postman or curl to test endpoints
+
+## API Documentation
+
+Swagger UI is available at:
+[http://localhost:5000/docs]
+
+## Example Routes
+
+### Authentication
+
+- POST /auth/register → Register a new user
+- POST /auth/login → Login & get tokens
+- POST /auth/refresh → Refresh access token
+- POST /auth/logout → Logout user
+
+### Events
+
+- POST /events/create → Create event (Admin only)
+- GET /events/list → List upcoming events (with pagination)
+
+### Bookings
+
+- POST /bookings/create → Book seats for an event
+- DELETE /bookings/:id/cancel → Cancel a booking
+
+## Project Structure
+
+.
+├── config/ # DB connection
+├── docs/ # Swagger docs
+├── middleware/ # Auth & error handlers
+├── models/ # Mongoose schemas
+├── routes/ # Route definitions
+├── utils/ # JWT helpers
+├── server.js # Main entry point
+└── .env.example # Environment variables
+
+## User Roles
+
+- User → Can register, login, book events, cancel bookings
+- Admin → Can create events, manage bookings
+
+## Health Check
+
+Test if server is running:
+GET /
+
+Response:
+{ "ok": true, "env": "development" }
+
+## License
+
+This project is for learning and interview purposes.
